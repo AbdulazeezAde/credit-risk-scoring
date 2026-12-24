@@ -1,0 +1,24 @@
+# Python
+
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+node_modules/
+frontend/dist/
+frontend/.vercel/
+*.tsbuildinfo
+data/raw/*
+!data/raw/.gitkeep
+.env
+.env.*
+!.env.example
+*.log
+.DS_Store
+Thumbs.db

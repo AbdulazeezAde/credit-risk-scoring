@@ -1,0 +1,187 @@
+name: Deploy
+
+# Production pipeline:
+#   1. CI gate (reuses ci.yml: backend tests, frontend build, Docker smoke test)
+#   2. Publish the single-service container image to GitHub Container Registry
+#   3. Trigger the Render deploy hook (API + bundled SPA)
+#   4. Deploy the standalone dashboard to Vercel (optional split frontend)
+#
+# Required repository secrets (all optional — missing targets are skipped):
+#   RENDER_DEPLOY_HOOK_URL  Render service -> Settings -> Deploy Hook
+#   VERCEL_TOKEN            Vercel account token
+#   VERCEL_ORG_ID           Vercel team / user id
+#   VERCEL_PROJECT_ID       Vercel project id (root directory: frontend)
+#
+# Optional repository variable:
+#   RENDER_APP_URL          e.g. https://beacon-credit-risk.onrender.com (smoke check)
+#   VITE_API_URL            e.g. https://beacon-credit-risk.onrender.com (Vercel build)
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: write
+
+concurrency:
+  group: production-deploy
+  cancel-in-progress: false
+
+jobs:
+  ci:
+    name: CI gate
+    uses: ./.github/workflows/ci.yml
+
+  publish-image:
+    name: Publish image (GHCR)
+    needs: ci
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Normalise image name
+        id: image
+        run: echo "name=ghcr.io/${GITHUB_REPOSITORY,,}" >> "$GITHUB_OUTPUT"
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Log in to GitHub Container Registry
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Extract image metadata
+        id: meta
+        uses: docker/metadata-action@v5
+        with:
+          images: ${{ steps.image.outputs.name }}
+          tags: |
+            type=raw,value=latest
+            type=sha,format=long
+            type=ref,event=branch
+
+      - name: Build and push image
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          push: true
+          tags: ${{ steps.meta.outputs.tags }}
+          labels: ${{ steps.meta.outputs.labels }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+  deploy-render:
+    name: Deploy to Render
+    needs: ci
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      RENDER_DEPLOY_HOOK_URL: ${{ secrets.RENDER_DEPLOY_HOOK_URL }}
+      RENDER_APP_URL: ${{ vars.RENDER_APP_URL }}
+    steps:
+      - name: Render deploy not configured
+        if: env.RENDER_DEPLOY_HOOK_URL == ''
+        run: |
+          echo "::notice title=Render deploy skipped::Add the RENDER_DEPLOY_HOOK_URL repository secret to enable automatic Render deploys."
+
+      - name: Trigger Render deploy hook
+        if: env.RENDER_DEPLOY_HOOK_URL != ''
+        run: |
+          set -euo pipefail
+          status=$(curl -sS -o /tmp/render-deploy.out -w "%{http_code}" \
+            --request POST "$RENDER_DEPLOY_HOOK_URL")
+          cat /tmp/render-deploy.out
+          echo
+          if [ "$status" -lt 200 ] || [ "$status" -ge 300 ]; then
+            echo "::error::Render deploy hook returned HTTP $status"
+            exit 1
+          fi
+          echo "Render deploy triggered (HTTP $status)."
+
+      - name: Smoke-check deployed API
+        if: env.RENDER_DEPLOY_HOOK_URL != '' && env.RENDER_APP_URL != ''
+        run: |
+          set -euo pipefail
+          url="${RENDER_APP_URL%/}/api/health"
+          for i in $(seq 1 60); do
+            if body=$(curl -fsS "$url" 2>/dev/null); then
+              echo "$body"
+              if echo "$body" | grep -q '"status":"ok"'; then
+                echo "Beacon is healthy at $url"
+                exit 0
+              fi
+            fi
+            echo "Waiting for $url ($i/60)..."
+            sleep 10
+          done
+          echo "::error::Beacon did not report healthy within 10 minutes."
+          exit 1
+
+  deploy-vercel:
+    name: Deploy dashboard to Vercel
+    needs: ci
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+      VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+      VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+      VITE_API_URL: ${{ vars.VITE_API_URL }}
+    steps:
+      - name: Vercel deploy not configured
+        if: env.VERCEL_TOKEN == '' || env.VERCEL_ORG_ID == '' || env.VERCEL_PROJECT_ID == ''
+        run: |
+          echo "::notice title=Vercel deploy skipped::Set VERCEL_TOKEN, VERCEL_ORG_ID and VERCEL_PROJECT_ID repository secrets to enable Vercel deploys. The Render service already serves the bundled dashboard."
+
+      - name: Check out repository
+        if: env.VERCEL_TOKEN != '' && env.VERCEL_ORG_ID != '' && env.VERCEL_PROJECT_ID != ''
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js 22
+        if: env.VERCEL_TOKEN != '' && env.VERCEL_ORG_ID != '' && env.VERCEL_PROJECT_ID != ''
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Install Vercel CLI
+        if: env.VERCEL_TOKEN != '' && env.VERCEL_ORG_ID != '' && env.VERCEL_PROJECT_ID != ''
+        run: npm install --global vercel@latest
+
+      - name: Pull Vercel environment
+        if: env.VERCEL_TOKEN != '' && env.VERCEL_ORG_ID != '' && env.VERCEL_PROJECT_ID != ''
+        working-directory: frontend
+        run: vercel pull --yes --environment=production --token="$VERCEL_TOKEN"
+
+      - name: Build project artifacts
+        if: env.VERCEL_TOKEN != '' && env.VERCEL_ORG_ID != '' && env.VERCEL_PROJECT_ID != ''
+        working-directory: frontend
+        run: |
+          if [ -z "$VITE_API_URL" ]; then
+            echo "::warning title=VITE_API_URL not set::Set the VITE_API_URL repository variable to your Render API URL, otherwise the Vercel dashboard will call its own origin for /api."
+          fi
+          vercel build --prod --token="$VERCEL_TOKEN"
+
+      - name: Deploy to Vercel
+        if: env.VERCEL_TOKEN != '' && env.VERCEL_ORG_ID != '' && env.VERCEL_PROJECT_ID != ''
+        working-directory: frontend
+        run: |
+          set -euo pipefail
+          url=$(vercel deploy --prebuilt --prod --token="$VERCEL_TOKEN")
+          echo "Deployed dashboard: $url"
+          {
+            echo "### Vercel deployment"
+            echo ""
+            echo "- Dashboard: $url"
+            echo "- API base: ${VITE_API_URL:-<same origin>}"
+          } >> "$GITHUB_STEP_SUMMARY"

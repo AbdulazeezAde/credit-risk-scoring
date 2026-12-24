@@ -1,0 +1,452 @@
+{
+  "generated_at": "2026-12-23T14:42:09.763433+00:00",
+  "model_card": {
+    "name": "Beacon PD \u2014 Consumer Loan Underwriting",
+    "version": "2.4.1",
+    "status": "Champion \u00b7 validated on stratified holdout",
+    "owner": "Consumer Credit Risk",
+    "model_type": "Gradient boosted decision trees (LightGBM) with Platt scaling",
+    "target": "Probability of default on a consumer installment loan",
+    "horizon": "Loan-level default over the loan term",
+    "intended_use": [
+      "Decision support for unsecured consumer installment loan underwriting at application",
+      "Risk-based pricing, exposure sizing and manual-review triage",
+      "Champion/challenger policy evaluation in the Strategy Lab"
+    ],
+    "out_of_scope": [
+      "Employment, housing, insurance, credit-limit increase or marketing decisions",
+      "Fully automated declines without human review where policy requires a referral",
+      "Use with prohibited or unvalidated inputs (protected attributes, post-origination behaviour)"
+    ],
+    "features": [
+      "person_income",
+      "person_home_ownership",
+      "person_emp_length",
+      "loan_intent",
+      "loan_amnt",
+      "loan_percent_income",
+      "cb_person_default_on_file",
+      "cb_person_cred_hist_length"
+    ],
+    "feature_labels": {
+      "person_income": "Annual income",
+      "person_home_ownership": "Home ownership",
+      "person_emp_length": "Employment tenure",
+      "loan_intent": "Loan purpose",
+      "loan_amnt": "Requested loan amount",
+      "loan_percent_income": "Loan-to-income ratio",
+      "cb_person_default_on_file": "Prior default history",
+      "cb_person_cred_hist_length": "Credit history length"
+    },
+    "excluded_attributes": [
+      "Age (monitored by band only, never passed to the model)",
+      "Sex / gender",
+      "Marital status",
+      "Education",
+      "Race / ethnicity",
+      "Religion",
+      "Disability"
+    ],
+    "not_used_from_source": [
+      "loan_grade",
+      "loan_int_rate"
+    ],
+    "not_used_reason": "Both are post-assessment / lender-assigned fields and would leak the target if used as application features.",
+    "training_data": {
+      "name": "Credit Risk Dataset (Kaggle, laotse/credit-risk-dataset)",
+      "license": "CC0: Public Domain",
+      "source_note": "Synthetic / simulated credit bureau-style applications (32,581 rows).",
+      "rows": 32581,
+      "default_rate": 0.2182,
+      "split": {
+        "train": 21720,
+        "calibration": 4344,
+        "holdout": 6517
+      },
+      "split_method": "Stratified random split; WOE bins and preprocessing fit on train only.",
+      "features_used": 8,
+      "missing_employment_length_pct": 2.75,
+      "default_rate_by_split": {
+        "train": 0.2181,
+        "calibration": 0.2182,
+        "holdout": 0.2182
+      }
+    },
+    "performance": {
+      "auc": 0.9011,
+      "gini": 0.8021,
+      "ks": 0.6475,
+      "brier": 0.081,
+      "log_loss": 0.2752,
+      "mean_predicted_pd": 0.2181,
+      "observed_default_rate": 0.2182,
+      "threshold": 0.1667,
+      "accuracy": 0.8062,
+      "precision": 0.5365,
+      "recall": 0.8221,
+      "specificity": 0.8018,
+      "confusion_matrix": {
+        "tp": 1169,
+        "tn": 4085,
+        "fp": 1010,
+        "fn": 253
+      }
+    },
+    "limitations": [
+      "Benchmark data is simulated and reflects a single historical snapshot, not a live bank book.",
+      "The target is loan-level default; LGD, timing and prepayment are simplified in the economics.",
+      "The source has no bureau score, income verification, open-to-buy or macro variables.",
+      "Age bands above 39 have smaller holdout counts; fairness results should be read with that in mind.",
+      "Fairness screening is not a legal fair-lending opinion and does not substitute for disparate-treatment review."
+    ],
+    "controls": [
+      "Protected attributes are excluded from the feature vector; age band is monitoring-only.",
+      "Reason codes are generated for every decision and stored with the decision payload.",
+      "Policy overlays sit above the model: affordability caps, prior-default and tenure rules.",
+      "Referrals route to human review; overrides should be logged with a reason in production.",
+      "Monthly PSI / calibration review; annual independent validation; champion/challenger tests before any policy change."
+    ],
+    "behavioural_model": {
+      "name": "Beacon Behavioural Score",
+      "version": "1.8.2",
+      "model_type": "Gradient boosted decision trees (LightGBM) with Platt scaling",
+      "target": "Probability of default next month (30+ days past due / default flag)",
+      "horizon": "Next month (30-day) default",
+      "metrics": {
+        "auc": 0.7813,
+        "gini": 0.5627,
+        "ks": 0.4273,
+        "brier": 0.1343,
+        "log_loss": 0.4277,
+        "mean_predicted_pd": 0.2258,
+        "observed_default_rate": 0.2212,
+        "threshold": 0.5,
+        "accuracy": 0.8185,
+        "precision": 0.6662,
+        "recall": 0.3595,
+        "specificity": 0.9489,
+        "confusion_matrix": {
+          "tp": 477,
+          "tn": 4434,
+          "fp": 239,
+          "fn": 850
+        }
+      },
+      "features": [
+        "LIMIT_BAL",
+        "util_1",
+        "util_avg",
+        "pay_0",
+        "max_delinq",
+        "months_delinq",
+        "pay_to_bill_6m",
+        "payment_ratio_1",
+        "bill_amt1",
+        "pay_amt1"
+      ],
+      "feature_labels": {
+        "LIMIT_BAL": "Credit limit",
+        "util_1": "Current utilisation",
+        "util_avg": "Average utilisation (6m)",
+        "pay_0": "Repayment status (most recent)",
+        "max_delinq": "Worst delinquency (6m)",
+        "months_delinq": "Delinquent months (6m)",
+        "pay_to_bill_6m": "Payments-to-bills (6m)",
+        "payment_ratio_1": "Last payment-to-bill ratio",
+        "bill_amt1": "Current statement balance",
+        "pay_amt1": "Last payment amount"
+      },
+      "excluded_attributes": [
+        "Sex (monitored for flag-rate parity only)",
+        "Age",
+        "Education",
+        "Marital status"
+      ],
+      "training_data": {
+        "name": "Default of Credit Card Clients (UCI Machine Learning Repository, ID 350)",
+        "license": "CC BY 4.0",
+        "source_note": "30,000 credit card accounts in Taiwan, April\u2013September 2005; next-month default target.",
+        "rows": 30000,
+        "default_rate": 0.2212,
+        "split": {
+          "train": 20000,
+          "calibration": 4000,
+          "holdout": 6000
+        },
+        "split_method": "Stratified random split; derived features computed before splitting."
+      },
+      "limitations": [
+        "Single-market, single-period public benchmark (Taiwan, 2005); not representative of a current UK/US book.",
+        "Next-month target is short-horizon; it should not be read as a lifetime PD.",
+        "Treatment recovery rates and expected values in the UI are illustrative assumptions, not estimated causal uplifts.",
+        "Fairness screen uses a binary sex field from the source; it does not cover all protected characteristics."
+      ],
+      "controls": [
+        "Protected attributes excluded from the feature vector.",
+        "Treatment recommendations are decision support for collections agents, not automated enforcement.",
+        "Recovery assumptions and treatment uplifts must be validated with a holdout experiment before production use."
+      ]
+    }
+  },
+  "fairness": {
+    "underwriting": {
+      "attribute": "age_band",
+      "attribute_label": "Age band",
+      "excluded_from_model": true,
+      "groups": [
+        {
+          "group": "20-24",
+          "applications": 2449,
+          "approvals": 1266,
+          "approval_rate": 0.5169,
+          "avg_pd": 0.2344,
+          "observed_default_rate": 0.2336,
+          "approved_default_rate": 0.0529,
+          "approved_avg_pd": 0.0504,
+          "air": 0.9438
+        },
+        {
+          "group": "25-29",
+          "applications": 2239,
+          "approvals": 1184,
+          "approval_rate": 0.5288,
+          "avg_pd": 0.2145,
+          "observed_default_rate": 0.2157,
+          "approved_default_rate": 0.0684,
+          "approved_avg_pd": 0.0516,
+          "air": 0.9655
+        },
+        {
+          "group": "30-34",
+          "applications": 984,
+          "approvals": 523,
+          "approval_rate": 0.5315,
+          "avg_pd": 0.1973,
+          "observed_default_rate": 0.2073,
+          "approved_default_rate": 0.0707,
+          "approved_avg_pd": 0.0535,
+          "air": 0.9704
+        },
+        {
+          "group": "35-39",
+          "applications": 436,
+          "approvals": 230,
+          "approval_rate": 0.5275,
+          "avg_pd": 0.2109,
+          "observed_default_rate": 0.1972,
+          "approved_default_rate": 0.0391,
+          "approved_avg_pd": 0.0543,
+          "air": 0.9631
+        },
+        {
+          "group": "40+",
+          "applications": 409,
+          "approvals": 224,
+          "approval_rate": 0.5477,
+          "avg_pd": 0.1982,
+          "observed_default_rate": 0.1883,
+          "approved_default_rate": 0.0446,
+          "approved_avg_pd": 0.0514,
+          "air": 1.0
+        }
+      ],
+      "min_air": 0.9438,
+      "min_air_group": "20-24",
+      "max_air": 1.0,
+      "four_fifths_pass": true,
+      "note": "Age band is collected for monitoring only and is never passed to the underwriting model. The four-fifths ratio is a screening indicator, not a legal conclusion."
+    },
+    "behavioural": {
+      "attribute": "sex",
+      "attribute_label": "Sex (source field, excluded from model)",
+      "excluded_from_model": true,
+      "flag_threshold_pd": 0.3484,
+      "groups": [
+        {
+          "group": "Female",
+          "accounts": 3598,
+          "flagged": 688,
+          "flag_rate": 0.1912,
+          "avg_pd": 0.2214,
+          "observed_default_rate": 0.2129,
+          "flagged_default_rate": 0.564,
+          "air": 0.8968
+        },
+        {
+          "group": "Male",
+          "accounts": 2402,
+          "flagged": 512,
+          "flag_rate": 0.2132,
+          "avg_pd": 0.2323,
+          "observed_default_rate": 0.2336,
+          "flagged_default_rate": 0.5527,
+          "air": 1.0
+        }
+      ],
+      "min_air": 0.8968,
+      "min_air_group": "Female",
+      "max_air": 1.0,
+      "four_fifths_pass": true,
+      "note": "High-risk flag = top 20% of holdout accounts by behavioural PD (threshold shown). Sex is never passed to the model; flag rate parity is an outcome screen, not a legal conclusion."
+    },
+    "methodology": [
+      "Protected attributes are never model inputs. Age band (underwriting) and sex (behavioural) are retained only in the holdout file for outcome monitoring.",
+      "Underwriting: approval rates under the default policy (score \u2265 640, LTI \u2264 40%, PTI \u2264 20%, no prior default, \u2265 2 years credit history, \u2265 1 year employment).",
+      "Behavioural: high-risk flag = top 20% of holdout accounts by calibrated next-month PD.",
+      "The four-fifths rule (minimum group rate \u00f7 maximum group rate \u2265 0.80) is an early-warning screen, not a fair-lending legal determination.",
+      "Small sample sizes produce wide uncertainty; production monitoring should add confidence intervals and multi-period tracking."
+    ]
+  },
+  "data_quality": [
+    {
+      "check": "Schema validation",
+      "status": "pass",
+      "detail": "All 8 model features present on 32,581 rows; encoded categories match training map."
+    },
+    {
+      "check": "Target completeness",
+      "status": "pass",
+      "detail": "loan_status has no missing values; 21.82% default rate."
+    },
+    {
+      "check": "Employment tenure missingness",
+      "status": "pass",
+      "detail": "2.75% missing; handled natively by LightGBM, never imputed with zero."
+    },
+    {
+      "check": "Duplicate rows",
+      "status": "pass",
+      "detail": "165 exact duplicate rows; retained as distinct applications."
+    },
+    {
+      "check": "Out-of-range source ages",
+      "status": "warn",
+      "detail": "Source contains ages up to 144; age is excluded from scoring and only grouped into monitoring bands."
+    },
+    {
+      "check": "Leakage controls",
+      "status": "pass",
+      "detail": "loan_grade and loan_int_rate are excluded: lender-assigned fields unavailable before a decision."
+    },
+    {
+      "check": "Protected attributes",
+      "status": "pass",
+      "detail": "Age, sex, marital status and education are not in the underwriting feature vector; sex is not in the behavioural feature vector."
+    },
+    {
+      "check": "Holdout calibration",
+      "status": "pass",
+      "detail": "Predicted PD 21.81% vs observed 21.82%."
+    }
+  ],
+  "reason_codes": [
+    {
+      "code": "R01",
+      "feature": "person_income",
+      "label": "Annual income",
+      "adverse": "Income relative to the request",
+      "favorable": "Strong income capacity"
+    },
+    {
+      "code": "R02",
+      "feature": "person_home_ownership",
+      "label": "Home ownership",
+      "adverse": "Home ownership status",
+      "favorable": "Favourable home ownership status"
+    },
+    {
+      "code": "R03",
+      "feature": "person_emp_length",
+      "label": "Employment tenure",
+      "adverse": "Employment tenure",
+      "favorable": "Stable employment history"
+    },
+    {
+      "code": "R04",
+      "feature": "loan_intent",
+      "label": "Loan purpose",
+      "adverse": "Loan purpose risk",
+      "favorable": "Lower-risk loan purpose"
+    },
+    {
+      "code": "R05",
+      "feature": "loan_amnt",
+      "label": "Requested loan amount",
+      "adverse": "Requested loan amount",
+      "favorable": "Modest requested loan amount"
+    },
+    {
+      "code": "R06",
+      "feature": "loan_percent_income",
+      "label": "Loan-to-income ratio",
+      "adverse": "Loan-to-income ratio",
+      "favorable": "Conservative loan-to-income ratio"
+    },
+    {
+      "code": "R07",
+      "feature": "cb_person_default_on_file",
+      "label": "Prior default history",
+      "adverse": "Prior default on file",
+      "favorable": "No prior default on file"
+    },
+    {
+      "code": "R08",
+      "feature": "cb_person_cred_hist_length",
+      "label": "Credit history length",
+      "adverse": "Credit history length",
+      "favorable": "Established credit history"
+    }
+  ],
+  "policy": {
+    "version": "POL-2026.1",
+    "defaults": {
+      "approve_cutoff": 640,
+      "review_floor": 600,
+      "max_lti": 0.4,
+      "max_pti": 0.2,
+      "auto_decline_prior_default": true,
+      "hard_lti_cap": 0.6,
+      "hard_pti_cap": 0.35,
+      "min_credit_history": 2.0,
+      "min_employment": 1.0,
+      "lgd": 0.65,
+      "funding_cost_rate": 0.035,
+      "servicing_cost_rate": 0.012,
+      "avg_outstanding_factor": 0.54,
+      "affordability_pti_cap": 0.2,
+      "term_months": 36
+    },
+    "grade_bands": [
+      {
+        "grade": "A",
+        "min_score": 685,
+        "max_score": 850,
+        "apr": 0.109
+      },
+      {
+        "grade": "B",
+        "min_score": 660,
+        "max_score": 684,
+        "apr": 0.159
+      },
+      {
+        "grade": "C",
+        "min_score": 635,
+        "max_score": 659,
+        "apr": 0.229
+      },
+      {
+        "grade": "D",
+        "min_score": 605,
+        "max_score": 634,
+        "apr": 0.299
+      },
+      {
+        "grade": "E",
+        "min_score": 300,
+        "max_score": 604,
+        "apr": 0.349
+      }
+    ]
+  }
+}

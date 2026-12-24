@@ -1,0 +1,29 @@
+# Render Blueprint — single free Docker web service serving the FastAPI API
+# and the built React dashboard from the same origin.
+#
+# 1. Push this repository to GitHub.
+# 2. Render Dashboard -> New -> Blueprint -> select the repository.
+# 3. Render reads this file and builds the root Dockerfile.
+#
+# autoDeploy is false so production releases are promoted by the GitHub
+# Actions "Deploy" workflow (via the RENDER_DEPLOY_HOOK_URL secret). Remove
+# autoDeploy or set it to true if you prefer Render's Git integration instead.
+services:
+  - type: web
+    name: beacon-credit-risk
+    runtime: docker
+    plan: free
+    region: oregon
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /api/health
+    autoDeploy: false
+    envVars:
+      - key: SERVE_STATIC
+        value: "true"
+      - key: STATIC_DIR
+        value: /app/static
+      # The bundled SPA is same-origin, so CORS is only needed for the
+      # optional Vercel frontend. Restrict this to your Vercel URL in production.
+      - key: ALLOWED_ORIGINS
+        value: "*"

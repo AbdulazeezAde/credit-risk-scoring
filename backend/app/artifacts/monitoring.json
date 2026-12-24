@@ -1,0 +1,1506 @@
+{
+  "generated_at": "2026-12-23T14:42:09.763433+00:00",
+  "holdout_n": 6517,
+  "underwriting": {
+    "name": "Beacon PD \u2014 Consumer Loan Underwriting",
+    "version": "2.4.1",
+    "model_type": "Gradient boosted decision trees (LightGBM) with Platt scaling",
+    "metrics": {
+      "auc": 0.9011,
+      "gini": 0.8021,
+      "ks": 0.6475,
+      "brier": 0.081,
+      "log_loss": 0.2752,
+      "mean_predicted_pd": 0.2181,
+      "observed_default_rate": 0.2182,
+      "threshold": 0.1667,
+      "accuracy": 0.8062,
+      "precision": 0.5365,
+      "recall": 0.8221,
+      "specificity": 0.8018,
+      "confusion_matrix": {
+        "tp": 1169,
+        "tn": 4085,
+        "fp": 1010,
+        "fn": 253
+      }
+    },
+    "roc": [
+      {
+        "fpr": 0.0,
+        "tpr": 0.0,
+        "threshold": 1.0
+      },
+      {
+        "fpr": 0.0012,
+        "tpr": 0.4571,
+        "threshold": 0.8098
+      },
+      {
+        "fpr": 0.0031,
+        "tpr": 0.4916,
+        "threshold": 0.734
+      },
+      {
+        "fpr": 0.0049,
+        "tpr": 0.5105,
+        "threshold": 0.6876
+      },
+      {
+        "fpr": 0.0069,
+        "tpr": 0.5232,
+        "threshold": 0.6548
+      },
+      {
+        "fpr": 0.0088,
+        "tpr": 0.545,
+        "threshold": 0.5978
+      },
+      {
+        "fpr": 0.0112,
+        "tpr": 0.5541,
+        "threshold": 0.5668
+      },
+      {
+        "fpr": 0.0137,
+        "tpr": 0.5626,
+        "threshold": 0.5463
+      },
+      {
+        "fpr": 0.0167,
+        "tpr": 0.5738,
+        "threshold": 0.5193
+      },
+      {
+        "fpr": 0.0206,
+        "tpr": 0.5872,
+        "threshold": 0.5001
+      },
+      {
+        "fpr": 0.0236,
+        "tpr": 0.6013,
+        "threshold": 0.4766
+      },
+      {
+        "fpr": 0.0257,
+        "tpr": 0.6153,
+        "threshold": 0.4621
+      },
+      {
+        "fpr": 0.0294,
+        "tpr": 0.6252,
+        "threshold": 0.4429
+      },
+      {
+        "fpr": 0.0328,
+        "tpr": 0.6322,
+        "threshold": 0.4308
+      },
+      {
+        "fpr": 0.0379,
+        "tpr": 0.6378,
+        "threshold": 0.4177
+      },
+      {
+        "fpr": 0.0412,
+        "tpr": 0.647,
+        "threshold": 0.4069
+      },
+      {
+        "fpr": 0.0444,
+        "tpr": 0.6554,
+        "threshold": 0.3964
+      },
+      {
+        "fpr": 0.0489,
+        "tpr": 0.666,
+        "threshold": 0.3828
+      },
+      {
+        "fpr": 0.052,
+        "tpr": 0.673,
+        "threshold": 0.3701
+      },
+      {
+        "fpr": 0.0542,
+        "tpr": 0.6814,
+        "threshold": 0.3612
+      },
+      {
+        "fpr": 0.0575,
+        "tpr": 0.6885,
+        "threshold": 0.3513
+      },
+      {
+        "fpr": 0.0618,
+        "tpr": 0.6955,
+        "threshold": 0.3418
+      },
+      {
+        "fpr": 0.0654,
+        "tpr": 0.7025,
+        "threshold": 0.3336
+      },
+      {
+        "fpr": 0.0724,
+        "tpr": 0.7096,
+        "threshold": 0.3187
+      },
+      {
+        "fpr": 0.0769,
+        "tpr": 0.7194,
+        "threshold": 0.3085
+      },
+      {
+        "fpr": 0.0834,
+        "tpr": 0.7264,
+        "threshold": 0.2973
+      },
+      {
+        "fpr": 0.0901,
+        "tpr": 0.7321,
+        "threshold": 0.2857
+      },
+      {
+        "fpr": 0.0956,
+        "tpr": 0.7377,
+        "threshold": 0.2739
+      },
+      {
+        "fpr": 0.1013,
+        "tpr": 0.7482,
+        "threshold": 0.263
+      },
+      {
+        "fpr": 0.1119,
+        "tpr": 0.756,
+        "threshold": 0.2476
+      },
+      {
+        "fpr": 0.1215,
+        "tpr": 0.7644,
+        "threshold": 0.2368
+      },
+      {
+        "fpr": 0.1305,
+        "tpr": 0.7722,
+        "threshold": 0.2266
+      },
+      {
+        "fpr": 0.1409,
+        "tpr": 0.7792,
+        "threshold": 0.2129
+      },
+      {
+        "fpr": 0.1464,
+        "tpr": 0.7862,
+        "threshold": 0.2058
+      },
+      {
+        "fpr": 0.1586,
+        "tpr": 0.7932,
+        "threshold": 0.1949
+      },
+      {
+        "fpr": 0.1641,
+        "tpr": 0.8003,
+        "threshold": 0.1892
+      },
+      {
+        "fpr": 0.1713,
+        "tpr": 0.8073,
+        "threshold": 0.182
+      },
+      {
+        "fpr": 0.1851,
+        "tpr": 0.8129,
+        "threshold": 0.1739
+      },
+      {
+        "fpr": 0.1933,
+        "tpr": 0.8186,
+        "threshold": 0.1691
+      },
+      {
+        "fpr": 0.1998,
+        "tpr": 0.8242,
+        "threshold": 0.1654
+      },
+      {
+        "fpr": 0.2133,
+        "tpr": 0.8298,
+        "threshold": 0.1585
+      },
+      {
+        "fpr": 0.2245,
+        "tpr": 0.8404,
+        "threshold": 0.1534
+      },
+      {
+        "fpr": 0.2361,
+        "tpr": 0.8474,
+        "threshold": 0.1482
+      },
+      {
+        "fpr": 0.2481,
+        "tpr": 0.8537,
+        "threshold": 0.1421
+      },
+      {
+        "fpr": 0.263,
+        "tpr": 0.8586,
+        "threshold": 0.1342
+      },
+      {
+        "fpr": 0.2689,
+        "tpr": 0.865,
+        "threshold": 0.131
+      },
+      {
+        "fpr": 0.2832,
+        "tpr": 0.8699,
+        "threshold": 0.1227
+      },
+      {
+        "fpr": 0.2944,
+        "tpr": 0.8769,
+        "threshold": 0.1183
+      },
+      {
+        "fpr": 0.3097,
+        "tpr": 0.8826,
+        "threshold": 0.1125
+      },
+      {
+        "fpr": 0.3305,
+        "tpr": 0.8882,
+        "threshold": 0.1046
+      },
+      {
+        "fpr": 0.3423,
+        "tpr": 0.8938,
+        "threshold": 0.0995
+      },
+      {
+        "fpr": 0.3556,
+        "tpr": 0.8994,
+        "threshold": 0.0946
+      },
+      {
+        "fpr": 0.3694,
+        "tpr": 0.9051,
+        "threshold": 0.0904
+      },
+      {
+        "fpr": 0.3843,
+        "tpr": 0.9114,
+        "threshold": 0.0849
+      },
+      {
+        "fpr": 0.4027,
+        "tpr": 0.917,
+        "threshold": 0.0791
+      },
+      {
+        "fpr": 0.4359,
+        "tpr": 0.9226,
+        "threshold": 0.0698
+      },
+      {
+        "fpr": 0.4567,
+        "tpr": 0.9283,
+        "threshold": 0.0657
+      },
+      {
+        "fpr": 0.4799,
+        "tpr": 0.9339,
+        "threshold": 0.0606
+      },
+      {
+        "fpr": 0.5121,
+        "tpr": 0.9402,
+        "threshold": 0.0538
+      },
+      {
+        "fpr": 0.5282,
+        "tpr": 0.9466,
+        "threshold": 0.0501
+      },
+      {
+        "fpr": 0.5702,
+        "tpr": 0.9529,
+        "threshold": 0.0441
+      },
+      {
+        "fpr": 0.6137,
+        "tpr": 0.9578,
+        "threshold": 0.0378
+      },
+      {
+        "fpr": 0.63,
+        "tpr": 0.9634,
+        "threshold": 0.035
+      },
+      {
+        "fpr": 0.6422,
+        "tpr": 0.9691,
+        "threshold": 0.0332
+      },
+      {
+        "fpr": 0.6771,
+        "tpr": 0.9747,
+        "threshold": 0.0288
+      },
+      {
+        "fpr": 0.7394,
+        "tpr": 0.9803,
+        "threshold": 0.0226
+      },
+      {
+        "fpr": 0.7772,
+        "tpr": 0.9859,
+        "threshold": 0.019
+      },
+      {
+        "fpr": 0.8257,
+        "tpr": 0.9923,
+        "threshold": 0.0145
+      },
+      {
+        "fpr": 0.8765,
+        "tpr": 0.9965,
+        "threshold": 0.0106
+      },
+      {
+        "fpr": 1.0,
+        "tpr": 1.0,
+        "threshold": 0.0006
+      }
+    ],
+    "calibration": [
+      {
+        "decile": 1,
+        "n": 652,
+        "predicted": 0.0053,
+        "observed": 0.0092,
+        "min_pd": 0.0006,
+        "max_pd": 0.0109
+      },
+      {
+        "decile": 2,
+        "n": 652,
+        "predicted": 0.0159,
+        "observed": 0.0307,
+        "min_pd": 0.0109,
+        "max_pd": 0.0215
+      },
+      {
+        "decile": 3,
+        "n": 651,
+        "predicted": 0.028,
+        "observed": 0.0415,
+        "min_pd": 0.0215,
+        "max_pd": 0.0356
+      },
+      {
+        "decile": 4,
+        "n": 652,
+        "predicted": 0.0448,
+        "observed": 0.0521,
+        "min_pd": 0.0356,
+        "max_pd": 0.055
+      },
+      {
+        "decile": 5,
+        "n": 652,
+        "predicted": 0.0687,
+        "observed": 0.0583,
+        "min_pd": 0.055,
+        "max_pd": 0.0847
+      },
+      {
+        "decile": 6,
+        "n": 651,
+        "predicted": 0.1058,
+        "observed": 0.1029,
+        "min_pd": 0.0848,
+        "max_pd": 0.1296
+      },
+      {
+        "decile": 7,
+        "n": 652,
+        "predicted": 0.1587,
+        "observed": 0.1472,
+        "min_pd": 0.1297,
+        "max_pd": 0.1916
+      },
+      {
+        "decile": 8,
+        "n": 651,
+        "predicted": 0.2574,
+        "observed": 0.2227,
+        "min_pd": 0.1919,
+        "max_pd": 0.3413
+      },
+      {
+        "decile": 9,
+        "n": 652,
+        "predicted": 0.5117,
+        "observed": 0.5261,
+        "min_pd": 0.3418,
+        "max_pd": 0.8138
+      },
+      {
+        "decile": 10,
+        "n": 652,
+        "predicted": 0.9848,
+        "observed": 0.9908,
+        "min_pd": 0.8175,
+        "max_pd": 1.0
+      }
+    ],
+    "score_distribution": {
+      "bins": [
+        {
+          "range": "300-324",
+          "midpoint": 312,
+          "good": 0,
+          "bad": 3
+        },
+        {
+          "range": "325-349",
+          "midpoint": 337,
+          "good": 0,
+          "bad": 13
+        },
+        {
+          "range": "350-374",
+          "midpoint": 362,
+          "good": 0,
+          "bad": 46
+        },
+        {
+          "range": "375-399",
+          "midpoint": 387,
+          "good": 0,
+          "bad": 90
+        },
+        {
+          "range": "400-424",
+          "midpoint": 412,
+          "good": 0,
+          "bad": 188
+        },
+        {
+          "range": "425-449",
+          "midpoint": 437,
+          "good": 0,
+          "bad": 158
+        },
+        {
+          "range": "450-474",
+          "midpoint": 462,
+          "good": 0,
+          "bad": 61
+        },
+        {
+          "range": "475-499",
+          "midpoint": 487,
+          "good": 0,
+          "bad": 23
+        },
+        {
+          "range": "500-524",
+          "midpoint": 512,
+          "good": 0,
+          "bad": 26
+        },
+        {
+          "range": "525-549",
+          "midpoint": 537,
+          "good": 6,
+          "bad": 37
+        },
+        {
+          "range": "550-574",
+          "midpoint": 562,
+          "good": 29,
+          "bad": 98
+        },
+        {
+          "range": "575-599",
+          "midpoint": 587,
+          "good": 114,
+          "bad": 143
+        },
+        {
+          "range": "600-624",
+          "midpoint": 612,
+          "good": 408,
+          "bad": 184
+        },
+        {
+          "range": "625-649",
+          "midpoint": 637,
+          "good": 871,
+          "bad": 164
+        },
+        {
+          "range": "650-674",
+          "midpoint": 662,
+          "good": 1123,
+          "bad": 99
+        },
+        {
+          "range": "675-699",
+          "midpoint": 687,
+          "good": 1109,
+          "bad": 59
+        },
+        {
+          "range": "700-724",
+          "midpoint": 712,
+          "good": 826,
+          "bad": 25
+        },
+        {
+          "range": "725-749",
+          "midpoint": 737,
+          "good": 321,
+          "bad": 4
+        },
+        {
+          "range": "750-774",
+          "midpoint": 762,
+          "good": 174,
+          "bad": 1
+        },
+        {
+          "range": "775-799",
+          "midpoint": 787,
+          "good": 102,
+          "bad": 0
+        },
+        {
+          "range": "800-824",
+          "midpoint": 812,
+          "good": 12,
+          "bad": 0
+        },
+        {
+          "range": "825-849",
+          "midpoint": 837,
+          "good": 0,
+          "bad": 0
+        }
+      ],
+      "mean_good": 676.4,
+      "mean_bad": 534.7,
+      "mean_score": 645.5
+    },
+    "feature_importance": [
+      {
+        "feature": "loan_percent_income",
+        "label": "Loan-to-income ratio",
+        "importance": 23.3,
+        "mean_abs_logodds": 0.757
+      },
+      {
+        "feature": "person_income",
+        "label": "Annual income",
+        "importance": 21.8,
+        "mean_abs_logodds": 0.709
+      },
+      {
+        "feature": "person_home_ownership",
+        "label": "Home ownership",
+        "importance": 19.9,
+        "mean_abs_logodds": 0.645
+      },
+      {
+        "feature": "loan_intent",
+        "label": "Loan purpose",
+        "importance": 11.9,
+        "mean_abs_logodds": 0.387
+      },
+      {
+        "feature": "cb_person_default_on_file",
+        "label": "Prior default history",
+        "importance": 10.1,
+        "mean_abs_logodds": 0.329
+      },
+      {
+        "feature": "loan_amnt",
+        "label": "Requested loan amount",
+        "importance": 6.4,
+        "mean_abs_logodds": 0.209
+      },
+      {
+        "feature": "person_emp_length",
+        "label": "Employment tenure",
+        "importance": 4.9,
+        "mean_abs_logodds": 0.16
+      },
+      {
+        "feature": "cb_person_cred_hist_length",
+        "label": "Credit history length",
+        "importance": 1.6,
+        "mean_abs_logodds": 0.053
+      }
+    ],
+    "grade_summary": [
+      {
+        "grade": "A",
+        "min_score": 685,
+        "max_score": 850,
+        "apr": 0.109,
+        "accounts": 2145,
+        "share": 0.3291,
+        "avg_pd": 0.0183,
+        "observed_default_rate": 0.0294
+      },
+      {
+        "grade": "B",
+        "min_score": 660,
+        "max_score": 684,
+        "apr": 0.159,
+        "accounts": 1238,
+        "share": 0.19,
+        "avg_pd": 0.0627,
+        "observed_default_rate": 0.0598
+      },
+      {
+        "grade": "C",
+        "min_score": 635,
+        "max_score": 659,
+        "apr": 0.229,
+        "accounts": 1198,
+        "share": 0.1838,
+        "avg_pd": 0.1378,
+        "observed_default_rate": 0.1311
+      },
+      {
+        "grade": "D",
+        "min_score": 605,
+        "max_score": 634,
+        "apr": 0.299,
+        "accounts": 804,
+        "share": 0.1234,
+        "avg_pd": 0.2836,
+        "observed_default_rate": 0.2575
+      },
+      {
+        "grade": "E",
+        "min_score": 300,
+        "max_score": 604,
+        "apr": 0.349,
+        "accounts": 1132,
+        "share": 0.1737,
+        "avg_pd": 0.8053,
+        "observed_default_rate": 0.8136
+      }
+    ],
+    "psi": {
+      "score": 0.0017,
+      "features": [
+        {
+          "feature": "person_income",
+          "label": "Annual income",
+          "psi": 0.0013
+        },
+        {
+          "feature": "person_emp_length",
+          "label": "Employment tenure",
+          "psi": 0.0012
+        },
+        {
+          "feature": "loan_percent_income",
+          "label": "Loan-to-income ratio",
+          "psi": 0.0009
+        },
+        {
+          "feature": "loan_amnt",
+          "label": "Requested loan amount",
+          "psi": 0.0007
+        },
+        {
+          "feature": "person_home_ownership",
+          "label": "Home ownership",
+          "psi": 0.0006
+        },
+        {
+          "feature": "loan_intent",
+          "label": "Loan purpose",
+          "psi": 0.0006
+        },
+        {
+          "feature": "cb_person_cred_hist_length",
+          "label": "Credit history length",
+          "psi": 0.0006
+        },
+        {
+          "feature": "cb_person_default_on_file",
+          "label": "Prior default history",
+          "psi": 0.0
+        }
+      ],
+      "note": "Random-split holdout: PSI is a pipeline sanity check. Production PSI must compare consecutive monthly scored populations."
+    },
+    "fairness": {
+      "attribute": "age_band",
+      "attribute_label": "Age band",
+      "excluded_from_model": true,
+      "groups": [
+        {
+          "group": "20-24",
+          "applications": 2449,
+          "approvals": 1266,
+          "approval_rate": 0.5169,
+          "avg_pd": 0.2344,
+          "observed_default_rate": 0.2336,
+          "approved_default_rate": 0.0529,
+          "approved_avg_pd": 0.0504,
+          "air": 0.9438
+        },
+        {
+          "group": "25-29",
+          "applications": 2239,
+          "approvals": 1184,
+          "approval_rate": 0.5288,
+          "avg_pd": 0.2145,
+          "observed_default_rate": 0.2157,
+          "approved_default_rate": 0.0684,
+          "approved_avg_pd": 0.0516,
+          "air": 0.9655
+        },
+        {
+          "group": "30-34",
+          "applications": 984,
+          "approvals": 523,
+          "approval_rate": 0.5315,
+          "avg_pd": 0.1973,
+          "observed_default_rate": 0.2073,
+          "approved_default_rate": 0.0707,
+          "approved_avg_pd": 0.0535,
+          "air": 0.9704
+        },
+        {
+          "group": "35-39",
+          "applications": 436,
+          "approvals": 230,
+          "approval_rate": 0.5275,
+          "avg_pd": 0.2109,
+          "observed_default_rate": 0.1972,
+          "approved_default_rate": 0.0391,
+          "approved_avg_pd": 0.0543,
+          "air": 0.9631
+        },
+        {
+          "group": "40+",
+          "applications": 409,
+          "approvals": 224,
+          "approval_rate": 0.5477,
+          "avg_pd": 0.1982,
+          "observed_default_rate": 0.1883,
+          "approved_default_rate": 0.0446,
+          "approved_avg_pd": 0.0514,
+          "air": 1.0
+        }
+      ],
+      "min_air": 0.9438,
+      "min_air_group": "20-24",
+      "max_air": 1.0,
+      "four_fifths_pass": true,
+      "note": "Age band is collected for monitoring only and is never passed to the underwriting model. The four-fifths ratio is a screening indicator, not a legal conclusion."
+    }
+  },
+  "behavioural": {
+    "name": "Beacon Behavioural Score",
+    "version": "1.8.2",
+    "model_type": "Gradient boosted decision trees (LightGBM) with Platt scaling",
+    "metrics": {
+      "auc": 0.7813,
+      "gini": 0.5627,
+      "ks": 0.4273,
+      "brier": 0.1343,
+      "log_loss": 0.4277,
+      "mean_predicted_pd": 0.2258,
+      "observed_default_rate": 0.2212,
+      "threshold": 0.5,
+      "accuracy": 0.8185,
+      "precision": 0.6662,
+      "recall": 0.3595,
+      "specificity": 0.9489,
+      "confusion_matrix": {
+        "tp": 477,
+        "tn": 4434,
+        "fp": 239,
+        "fn": 850
+      }
+    },
+    "roc": [
+      {
+        "fpr": 0.0,
+        "tpr": 0.0,
+        "threshold": 1.0
+      },
+      {
+        "fpr": 0.0015,
+        "tpr": 0.0475,
+        "threshold": 0.7921
+      },
+      {
+        "fpr": 0.0043,
+        "tpr": 0.0897,
+        "threshold": 0.7611
+      },
+      {
+        "fpr": 0.0083,
+        "tpr": 0.113,
+        "threshold": 0.7421
+      },
+      {
+        "fpr": 0.0111,
+        "tpr": 0.153,
+        "threshold": 0.7233
+      },
+      {
+        "fpr": 0.0146,
+        "tpr": 0.1748,
+        "threshold": 0.7095
+      },
+      {
+        "fpr": 0.0182,
+        "tpr": 0.1989,
+        "threshold": 0.6932
+      },
+      {
+        "fpr": 0.0218,
+        "tpr": 0.2238,
+        "threshold": 0.6793
+      },
+      {
+        "fpr": 0.0259,
+        "tpr": 0.2464,
+        "threshold": 0.6625
+      },
+      {
+        "fpr": 0.03,
+        "tpr": 0.2668,
+        "threshold": 0.6489
+      },
+      {
+        "fpr": 0.0334,
+        "tpr": 0.2833,
+        "threshold": 0.6343
+      },
+      {
+        "fpr": 0.0366,
+        "tpr": 0.3029,
+        "threshold": 0.6066
+      },
+      {
+        "fpr": 0.0432,
+        "tpr": 0.3323,
+        "threshold": 0.548
+      },
+      {
+        "fpr": 0.0479,
+        "tpr": 0.3542,
+        "threshold": 0.5123
+      },
+      {
+        "fpr": 0.0522,
+        "tpr": 0.37,
+        "threshold": 0.4911
+      },
+      {
+        "fpr": 0.0578,
+        "tpr": 0.3926,
+        "threshold": 0.4698
+      },
+      {
+        "fpr": 0.0653,
+        "tpr": 0.4077,
+        "threshold": 0.4438
+      },
+      {
+        "fpr": 0.0717,
+        "tpr": 0.4341,
+        "threshold": 0.4233
+      },
+      {
+        "fpr": 0.0798,
+        "tpr": 0.4521,
+        "threshold": 0.4001
+      },
+      {
+        "fpr": 0.0888,
+        "tpr": 0.468,
+        "threshold": 0.3864
+      },
+      {
+        "fpr": 0.0967,
+        "tpr": 0.48,
+        "threshold": 0.3748
+      },
+      {
+        "fpr": 0.1061,
+        "tpr": 0.4943,
+        "threshold": 0.3608
+      },
+      {
+        "fpr": 0.1136,
+        "tpr": 0.5057,
+        "threshold": 0.3481
+      },
+      {
+        "fpr": 0.1194,
+        "tpr": 0.5252,
+        "threshold": 0.3359
+      },
+      {
+        "fpr": 0.1288,
+        "tpr": 0.5358,
+        "threshold": 0.312
+      },
+      {
+        "fpr": 0.1344,
+        "tpr": 0.5448,
+        "threshold": 0.2996
+      },
+      {
+        "fpr": 0.1438,
+        "tpr": 0.5576,
+        "threshold": 0.2804
+      },
+      {
+        "fpr": 0.1507,
+        "tpr": 0.5712,
+        "threshold": 0.2699
+      },
+      {
+        "fpr": 0.1571,
+        "tpr": 0.5833,
+        "threshold": 0.2618
+      },
+      {
+        "fpr": 0.1701,
+        "tpr": 0.5946,
+        "threshold": 0.2494
+      },
+      {
+        "fpr": 0.1847,
+        "tpr": 0.6059,
+        "threshold": 0.2383
+      },
+      {
+        "fpr": 0.1932,
+        "tpr": 0.6149,
+        "threshold": 0.2316
+      },
+      {
+        "fpr": 0.2069,
+        "tpr": 0.624,
+        "threshold": 0.223
+      },
+      {
+        "fpr": 0.2217,
+        "tpr": 0.636,
+        "threshold": 0.2144
+      },
+      {
+        "fpr": 0.2363,
+        "tpr": 0.6466,
+        "threshold": 0.2075
+      },
+      {
+        "fpr": 0.2472,
+        "tpr": 0.6556,
+        "threshold": 0.2028
+      },
+      {
+        "fpr": 0.2602,
+        "tpr": 0.6662,
+        "threshold": 0.1984
+      },
+      {
+        "fpr": 0.2737,
+        "tpr": 0.676,
+        "threshold": 0.1935
+      },
+      {
+        "fpr": 0.2865,
+        "tpr": 0.6888,
+        "threshold": 0.1887
+      },
+      {
+        "fpr": 0.3075,
+        "tpr": 0.7016,
+        "threshold": 0.1822
+      },
+      {
+        "fpr": 0.3154,
+        "tpr": 0.7129,
+        "threshold": 0.1795
+      },
+      {
+        "fpr": 0.3302,
+        "tpr": 0.7257,
+        "threshold": 0.1752
+      },
+      {
+        "fpr": 0.3441,
+        "tpr": 0.74,
+        "threshold": 0.1721
+      },
+      {
+        "fpr": 0.361,
+        "tpr": 0.7506,
+        "threshold": 0.1686
+      },
+      {
+        "fpr": 0.3786,
+        "tpr": 0.7596,
+        "threshold": 0.1645
+      },
+      {
+        "fpr": 0.3916,
+        "tpr": 0.7694,
+        "threshold": 0.1622
+      },
+      {
+        "fpr": 0.4059,
+        "tpr": 0.78,
+        "threshold": 0.1595
+      },
+      {
+        "fpr": 0.4203,
+        "tpr": 0.7928,
+        "threshold": 0.157
+      },
+      {
+        "fpr": 0.4374,
+        "tpr": 0.8026,
+        "threshold": 0.1528
+      },
+      {
+        "fpr": 0.453,
+        "tpr": 0.8131,
+        "threshold": 0.1485
+      },
+      {
+        "fpr": 0.465,
+        "tpr": 0.8244,
+        "threshold": 0.1452
+      },
+      {
+        "fpr": 0.4796,
+        "tpr": 0.835,
+        "threshold": 0.1419
+      },
+      {
+        "fpr": 0.5046,
+        "tpr": 0.8448,
+        "threshold": 0.1361
+      },
+      {
+        "fpr": 0.5204,
+        "tpr": 0.8553,
+        "threshold": 0.1316
+      },
+      {
+        "fpr": 0.5335,
+        "tpr": 0.8636,
+        "threshold": 0.1285
+      },
+      {
+        "fpr": 0.5498,
+        "tpr": 0.8734,
+        "threshold": 0.1245
+      },
+      {
+        "fpr": 0.5701,
+        "tpr": 0.8847,
+        "threshold": 0.1196
+      },
+      {
+        "fpr": 0.5962,
+        "tpr": 0.896,
+        "threshold": 0.1143
+      },
+      {
+        "fpr": 0.6232,
+        "tpr": 0.905,
+        "threshold": 0.108
+      },
+      {
+        "fpr": 0.6531,
+        "tpr": 0.9141,
+        "threshold": 0.1015
+      },
+      {
+        "fpr": 0.6752,
+        "tpr": 0.9239,
+        "threshold": 0.0971
+      },
+      {
+        "fpr": 0.6978,
+        "tpr": 0.9322,
+        "threshold": 0.093
+      },
+      {
+        "fpr": 0.7252,
+        "tpr": 0.9412,
+        "threshold": 0.0875
+      },
+      {
+        "fpr": 0.7524,
+        "tpr": 0.9503,
+        "threshold": 0.0827
+      },
+      {
+        "fpr": 0.7894,
+        "tpr": 0.9586,
+        "threshold": 0.0757
+      },
+      {
+        "fpr": 0.8151,
+        "tpr": 0.9691,
+        "threshold": 0.0701
+      },
+      {
+        "fpr": 0.8506,
+        "tpr": 0.9789,
+        "threshold": 0.0627
+      },
+      {
+        "fpr": 0.8956,
+        "tpr": 0.9879,
+        "threshold": 0.0544
+      },
+      {
+        "fpr": 0.9465,
+        "tpr": 0.9962,
+        "threshold": 0.046
+      },
+      {
+        "fpr": 1.0,
+        "tpr": 1.0,
+        "threshold": 0.0342
+      }
+    ],
+    "calibration": [
+      {
+        "decile": 1,
+        "n": 600,
+        "predicted": 0.0474,
+        "observed": 0.0367,
+        "min_pd": 0.0342,
+        "max_pd": 0.0579
+      },
+      {
+        "decile": 2,
+        "n": 600,
+        "predicted": 0.0698,
+        "observed": 0.0667,
+        "min_pd": 0.0579,
+        "max_pd": 0.082
+      },
+      {
+        "decile": 3,
+        "n": 600,
+        "predicted": 0.0928,
+        "observed": 0.0933,
+        "min_pd": 0.082,
+        "max_pd": 0.1038
+      },
+      {
+        "decile": 4,
+        "n": 600,
+        "predicted": 0.1172,
+        "observed": 0.1117,
+        "min_pd": 0.1038,
+        "max_pd": 0.1303
+      },
+      {
+        "decile": 5,
+        "n": 600,
+        "predicted": 0.1439,
+        "observed": 0.16,
+        "min_pd": 0.1303,
+        "max_pd": 0.1575
+      },
+      {
+        "decile": 6,
+        "n": 600,
+        "predicted": 0.168,
+        "observed": 0.175,
+        "min_pd": 0.1575,
+        "max_pd": 0.1804
+      },
+      {
+        "decile": 7,
+        "n": 600,
+        "predicted": 0.199,
+        "observed": 0.1833,
+        "min_pd": 0.1805,
+        "max_pd": 0.2228
+      },
+      {
+        "decile": 8,
+        "n": 600,
+        "predicted": 0.2716,
+        "observed": 0.2667,
+        "min_pd": 0.2228,
+        "max_pd": 0.3482
+      },
+      {
+        "decile": 9,
+        "n": 600,
+        "predicted": 0.438,
+        "observed": 0.4167,
+        "min_pd": 0.349,
+        "max_pd": 0.5782
+      },
+      {
+        "decile": 10,
+        "n": 600,
+        "predicted": 0.7099,
+        "observed": 0.7017,
+        "min_pd": 0.5784,
+        "max_pd": 0.8315
+      }
+    ],
+    "feature_importance": [
+      {
+        "feature": "pay_0",
+        "label": "Repayment status (most recent)",
+        "importance": 22.9,
+        "mean_abs_logodds": 0.355
+      },
+      {
+        "feature": "max_delinq",
+        "label": "Worst delinquency (6m)",
+        "importance": 19.0,
+        "mean_abs_logodds": 0.295
+      },
+      {
+        "feature": "LIMIT_BAL",
+        "label": "Credit limit",
+        "importance": 10.8,
+        "mean_abs_logodds": 0.168
+      },
+      {
+        "feature": "bill_amt1",
+        "label": "Current statement balance",
+        "importance": 10.1,
+        "mean_abs_logodds": 0.157
+      },
+      {
+        "feature": "months_delinq",
+        "label": "Delinquent months (6m)",
+        "importance": 9.2,
+        "mean_abs_logodds": 0.143
+      },
+      {
+        "feature": "pay_amt1",
+        "label": "Last payment amount",
+        "importance": 7.9,
+        "mean_abs_logodds": 0.123
+      },
+      {
+        "feature": "util_1",
+        "label": "Current utilisation",
+        "importance": 6.8,
+        "mean_abs_logodds": 0.105
+      },
+      {
+        "feature": "util_avg",
+        "label": "Average utilisation (6m)",
+        "importance": 6.3,
+        "mean_abs_logodds": 0.098
+      },
+      {
+        "feature": "pay_to_bill_6m",
+        "label": "Payments-to-bills (6m)",
+        "importance": 4.9,
+        "mean_abs_logodds": 0.077
+      },
+      {
+        "feature": "payment_ratio_1",
+        "label": "Last payment-to-bill ratio",
+        "importance": 1.9,
+        "mean_abs_logodds": 0.03
+      }
+    ],
+    "fairness": {
+      "attribute": "sex",
+      "attribute_label": "Sex (source field, excluded from model)",
+      "excluded_from_model": true,
+      "flag_threshold_pd": 0.3484,
+      "groups": [
+        {
+          "group": "Female",
+          "accounts": 3598,
+          "flagged": 688,
+          "flag_rate": 0.1912,
+          "avg_pd": 0.2214,
+          "observed_default_rate": 0.2129,
+          "flagged_default_rate": 0.564,
+          "air": 0.8968
+        },
+        {
+          "group": "Male",
+          "accounts": 2402,
+          "flagged": 512,
+          "flag_rate": 0.2132,
+          "avg_pd": 0.2323,
+          "observed_default_rate": 0.2336,
+          "flagged_default_rate": 0.5527,
+          "air": 1.0
+        }
+      ],
+      "min_air": 0.8968,
+      "min_air_group": "Female",
+      "max_air": 1.0,
+      "four_fifths_pass": true,
+      "note": "High-risk flag = top 20% of holdout accounts by behavioural PD (threshold shown). Sex is never passed to the model; flag rate parity is an outcome screen, not a legal conclusion."
+    },
+    "training_data": {
+      "name": "Default of Credit Card Clients (UCI Machine Learning Repository, ID 350)",
+      "license": "CC BY 4.0",
+      "source_note": "30,000 credit card accounts in Taiwan, April\u2013September 2005; next-month default target.",
+      "rows": 30000,
+      "default_rate": 0.2212,
+      "split": {
+        "train": 20000,
+        "calibration": 4000,
+        "holdout": 6000
+      },
+      "split_method": "Stratified random split; derived features computed before splitting."
+    }
+  },
+  "challengers": [
+    {
+      "name": "Gradient boosted PD",
+      "model_type": "LightGBM + Platt scaling",
+      "role": "Champion",
+      "status": "Production candidate",
+      "metrics": {
+        "auc": 0.9011,
+        "gini": 0.8021,
+        "ks": 0.6475,
+        "brier": 0.081,
+        "log_loss": 0.2752,
+        "mean_predicted_pd": 0.2181,
+        "observed_default_rate": 0.2182,
+        "threshold": 0.1667,
+        "accuracy": 0.8062,
+        "precision": 0.5365,
+        "recall": 0.8221,
+        "specificity": 0.8018,
+        "confusion_matrix": {
+          "tp": 1169,
+          "tn": 4085,
+          "fp": 1010,
+          "fn": 253
+        }
+      }
+    },
+    {
+      "name": "WOE logistic scorecard",
+      "model_type": "Weighted-of-evidence logistic regression",
+      "role": "Challenger",
+      "status": "Benchmark",
+      "metrics": {
+        "auc": 0.8142,
+        "gini": 0.6283,
+        "ks": 0.4753,
+        "brier": 0.1179,
+        "log_loss": 0.3873,
+        "mean_predicted_pd": 0.2172,
+        "observed_default_rate": 0.2182,
+        "threshold": 0.1667,
+        "accuracy": 0.6962,
+        "precision": 0.3983,
+        "recall": 0.7686,
+        "specificity": 0.676,
+        "confusion_matrix": {
+          "tp": 1093,
+          "tn": 3444,
+          "fp": 1651,
+          "fn": 329
+        }
+      }
+    },
+    {
+      "name": "Logistic regression",
+      "model_type": "Raw and one-hot features",
+      "role": "Baseline",
+      "status": "Benchmark",
+      "metrics": {
+        "auc": 0.8054,
+        "gini": 0.6107,
+        "ks": 0.4636,
+        "brier": 0.1237,
+        "log_loss": 0.4012,
+        "mean_predicted_pd": 0.2162,
+        "observed_default_rate": 0.2182,
+        "threshold": 0.1667,
+        "accuracy": 0.6827,
+        "precision": 0.3866,
+        "recall": 0.7743,
+        "specificity": 0.6571,
+        "confusion_matrix": {
+          "tp": 1101,
+          "tn": 3348,
+          "fp": 1747,
+          "fn": 321
+        }
+      }
+    }
+  ],
+  "checks": [
+    {
+      "id": "discrimination",
+      "label": "Discrimination",
+      "metric": "Gini",
+      "value": 0.8021,
+      "display": "0.802",
+      "threshold": "\u2265 0.40",
+      "status": "healthy",
+      "detail": "Holdout Gini vs 0.40 early-warning floor."
+    },
+    {
+      "id": "calibration",
+      "label": "Calibration",
+      "metric": "Predicted vs observed PD gap",
+      "value": 0.0001,
+      "display": "0.01 pp",
+      "threshold": "\u2264 1.00 pp",
+      "status": "healthy",
+      "detail": "Mean calibrated PD vs observed default rate on holdout."
+    },
+    {
+      "id": "stability",
+      "label": "Stability",
+      "metric": "Score PSI",
+      "value": 0.0017,
+      "display": "0.002",
+      "threshold": "< 0.10 stable",
+      "status": "healthy",
+      "detail": "Train vs holdout score distribution. Production compares consecutive monthly populations."
+    },
+    {
+      "id": "fairness",
+      "label": "Fairness screen",
+      "metric": "Minimum age-band AIR",
+      "value": 0.9438,
+      "display": "0.94",
+      "threshold": "\u2265 0.80 four-fifths",
+      "status": "healthy",
+      "detail": "Lowest approval-rate ratio: 20-24 band. Age band excluded from model."
+    }
+  ]
+}

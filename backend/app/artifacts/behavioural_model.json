@@ -1,0 +1,636 @@
+{
+  "name": "Beacon Behavioural Score",
+  "short_name": "Beacon Behavioural",
+  "version": "1.8.2",
+  "owner": "Consumer Credit Risk \u2014 Collections & Retention",
+  "model_type": "Gradient boosted decision trees (LightGBM) with Platt scaling",
+  "target": "Probability of default next month (30+ days past due / default flag)",
+  "target_description": "default payment next month: 1 = default, 0 = no default",
+  "horizon": "Next month (30-day) default",
+  "status": "Champion \u00b7 behavioural / collections",
+  "best_iteration": 162,
+  "features": [
+    "LIMIT_BAL",
+    "util_1",
+    "util_avg",
+    "pay_0",
+    "max_delinq",
+    "months_delinq",
+    "pay_to_bill_6m",
+    "payment_ratio_1",
+    "bill_amt1",
+    "pay_amt1"
+  ],
+  "feature_labels": {
+    "LIMIT_BAL": "Credit limit",
+    "util_1": "Current utilisation",
+    "util_avg": "Average utilisation (6m)",
+    "pay_0": "Repayment status (most recent)",
+    "max_delinq": "Worst delinquency (6m)",
+    "months_delinq": "Delinquent months (6m)",
+    "pay_to_bill_6m": "Payments-to-bills (6m)",
+    "payment_ratio_1": "Last payment-to-bill ratio",
+    "bill_amt1": "Current statement balance",
+    "pay_amt1": "Last payment amount"
+  },
+  "excluded_attributes": [
+    "Sex (monitored for flag-rate parity only)",
+    "Age",
+    "Education",
+    "Marital status"
+  ],
+  "platt": {
+    "a": 0.9851465315068139,
+    "b": 0.020650476042073936
+  },
+  "score_scaling": {
+    "min": 300,
+    "max": 850,
+    "base_score": 660,
+    "pdo": 20,
+    "base_odds": 10.0,
+    "factor": 28.853901,
+    "offset": 593.561438
+  },
+  "metrics": {
+    "auc": 0.7813,
+    "gini": 0.5627,
+    "ks": 0.4273,
+    "brier": 0.1343,
+    "log_loss": 0.4277,
+    "mean_predicted_pd": 0.2258,
+    "observed_default_rate": 0.2212,
+    "threshold": 0.5,
+    "accuracy": 0.8185,
+    "precision": 0.6662,
+    "recall": 0.3595,
+    "specificity": 0.9489,
+    "confusion_matrix": {
+      "tp": 477,
+      "tn": 4434,
+      "fp": 239,
+      "fn": 850
+    }
+  },
+  "roc": [
+    {
+      "fpr": 0.0,
+      "tpr": 0.0,
+      "threshold": 1.0
+    },
+    {
+      "fpr": 0.0015,
+      "tpr": 0.0475,
+      "threshold": 0.7921
+    },
+    {
+      "fpr": 0.0043,
+      "tpr": 0.0897,
+      "threshold": 0.7611
+    },
+    {
+      "fpr": 0.0083,
+      "tpr": 0.113,
+      "threshold": 0.7421
+    },
+    {
+      "fpr": 0.0111,
+      "tpr": 0.153,
+      "threshold": 0.7233
+    },
+    {
+      "fpr": 0.0146,
+      "tpr": 0.1748,
+      "threshold": 0.7095
+    },
+    {
+      "fpr": 0.0182,
+      "tpr": 0.1989,
+      "threshold": 0.6932
+    },
+    {
+      "fpr": 0.0218,
+      "tpr": 0.2238,
+      "threshold": 0.6793
+    },
+    {
+      "fpr": 0.0259,
+      "tpr": 0.2464,
+      "threshold": 0.6625
+    },
+    {
+      "fpr": 0.03,
+      "tpr": 0.2668,
+      "threshold": 0.6489
+    },
+    {
+      "fpr": 0.0334,
+      "tpr": 0.2833,
+      "threshold": 0.6343
+    },
+    {
+      "fpr": 0.0366,
+      "tpr": 0.3029,
+      "threshold": 0.6066
+    },
+    {
+      "fpr": 0.0432,
+      "tpr": 0.3323,
+      "threshold": 0.548
+    },
+    {
+      "fpr": 0.0479,
+      "tpr": 0.3542,
+      "threshold": 0.5123
+    },
+    {
+      "fpr": 0.0522,
+      "tpr": 0.37,
+      "threshold": 0.4911
+    },
+    {
+      "fpr": 0.0578,
+      "tpr": 0.3926,
+      "threshold": 0.4698
+    },
+    {
+      "fpr": 0.0653,
+      "tpr": 0.4077,
+      "threshold": 0.4438
+    },
+    {
+      "fpr": 0.0717,
+      "tpr": 0.4341,
+      "threshold": 0.4233
+    },
+    {
+      "fpr": 0.0798,
+      "tpr": 0.4521,
+      "threshold": 0.4001
+    },
+    {
+      "fpr": 0.0888,
+      "tpr": 0.468,
+      "threshold": 0.3864
+    },
+    {
+      "fpr": 0.0967,
+      "tpr": 0.48,
+      "threshold": 0.3748
+    },
+    {
+      "fpr": 0.1061,
+      "tpr": 0.4943,
+      "threshold": 0.3608
+    },
+    {
+      "fpr": 0.1136,
+      "tpr": 0.5057,
+      "threshold": 0.3481
+    },
+    {
+      "fpr": 0.1194,
+      "tpr": 0.5252,
+      "threshold": 0.3359
+    },
+    {
+      "fpr": 0.1288,
+      "tpr": 0.5358,
+      "threshold": 0.312
+    },
+    {
+      "fpr": 0.1344,
+      "tpr": 0.5448,
+      "threshold": 0.2996
+    },
+    {
+      "fpr": 0.1438,
+      "tpr": 0.5576,
+      "threshold": 0.2804
+    },
+    {
+      "fpr": 0.1507,
+      "tpr": 0.5712,
+      "threshold": 0.2699
+    },
+    {
+      "fpr": 0.1571,
+      "tpr": 0.5833,
+      "threshold": 0.2618
+    },
+    {
+      "fpr": 0.1701,
+      "tpr": 0.5946,
+      "threshold": 0.2494
+    },
+    {
+      "fpr": 0.1847,
+      "tpr": 0.6059,
+      "threshold": 0.2383
+    },
+    {
+      "fpr": 0.1932,
+      "tpr": 0.6149,
+      "threshold": 0.2316
+    },
+    {
+      "fpr": 0.2069,
+      "tpr": 0.624,
+      "threshold": 0.223
+    },
+    {
+      "fpr": 0.2217,
+      "tpr": 0.636,
+      "threshold": 0.2144
+    },
+    {
+      "fpr": 0.2363,
+      "tpr": 0.6466,
+      "threshold": 0.2075
+    },
+    {
+      "fpr": 0.2472,
+      "tpr": 0.6556,
+      "threshold": 0.2028
+    },
+    {
+      "fpr": 0.2602,
+      "tpr": 0.6662,
+      "threshold": 0.1984
+    },
+    {
+      "fpr": 0.2737,
+      "tpr": 0.676,
+      "threshold": 0.1935
+    },
+    {
+      "fpr": 0.2865,
+      "tpr": 0.6888,
+      "threshold": 0.1887
+    },
+    {
+      "fpr": 0.3075,
+      "tpr": 0.7016,
+      "threshold": 0.1822
+    },
+    {
+      "fpr": 0.3154,
+      "tpr": 0.7129,
+      "threshold": 0.1795
+    },
+    {
+      "fpr": 0.3302,
+      "tpr": 0.7257,
+      "threshold": 0.1752
+    },
+    {
+      "fpr": 0.3441,
+      "tpr": 0.74,
+      "threshold": 0.1721
+    },
+    {
+      "fpr": 0.361,
+      "tpr": 0.7506,
+      "threshold": 0.1686
+    },
+    {
+      "fpr": 0.3786,
+      "tpr": 0.7596,
+      "threshold": 0.1645
+    },
+    {
+      "fpr": 0.3916,
+      "tpr": 0.7694,
+      "threshold": 0.1622
+    },
+    {
+      "fpr": 0.4059,
+      "tpr": 0.78,
+      "threshold": 0.1595
+    },
+    {
+      "fpr": 0.4203,
+      "tpr": 0.7928,
+      "threshold": 0.157
+    },
+    {
+      "fpr": 0.4374,
+      "tpr": 0.8026,
+      "threshold": 0.1528
+    },
+    {
+      "fpr": 0.453,
+      "tpr": 0.8131,
+      "threshold": 0.1485
+    },
+    {
+      "fpr": 0.465,
+      "tpr": 0.8244,
+      "threshold": 0.1452
+    },
+    {
+      "fpr": 0.4796,
+      "tpr": 0.835,
+      "threshold": 0.1419
+    },
+    {
+      "fpr": 0.5046,
+      "tpr": 0.8448,
+      "threshold": 0.1361
+    },
+    {
+      "fpr": 0.5204,
+      "tpr": 0.8553,
+      "threshold": 0.1316
+    },
+    {
+      "fpr": 0.5335,
+      "tpr": 0.8636,
+      "threshold": 0.1285
+    },
+    {
+      "fpr": 0.5498,
+      "tpr": 0.8734,
+      "threshold": 0.1245
+    },
+    {
+      "fpr": 0.5701,
+      "tpr": 0.8847,
+      "threshold": 0.1196
+    },
+    {
+      "fpr": 0.5962,
+      "tpr": 0.896,
+      "threshold": 0.1143
+    },
+    {
+      "fpr": 0.6232,
+      "tpr": 0.905,
+      "threshold": 0.108
+    },
+    {
+      "fpr": 0.6531,
+      "tpr": 0.9141,
+      "threshold": 0.1015
+    },
+    {
+      "fpr": 0.6752,
+      "tpr": 0.9239,
+      "threshold": 0.0971
+    },
+    {
+      "fpr": 0.6978,
+      "tpr": 0.9322,
+      "threshold": 0.093
+    },
+    {
+      "fpr": 0.7252,
+      "tpr": 0.9412,
+      "threshold": 0.0875
+    },
+    {
+      "fpr": 0.7524,
+      "tpr": 0.9503,
+      "threshold": 0.0827
+    },
+    {
+      "fpr": 0.7894,
+      "tpr": 0.9586,
+      "threshold": 0.0757
+    },
+    {
+      "fpr": 0.8151,
+      "tpr": 0.9691,
+      "threshold": 0.0701
+    },
+    {
+      "fpr": 0.8506,
+      "tpr": 0.9789,
+      "threshold": 0.0627
+    },
+    {
+      "fpr": 0.8956,
+      "tpr": 0.9879,
+      "threshold": 0.0544
+    },
+    {
+      "fpr": 0.9465,
+      "tpr": 0.9962,
+      "threshold": 0.046
+    },
+    {
+      "fpr": 1.0,
+      "tpr": 1.0,
+      "threshold": 0.0342
+    }
+  ],
+  "calibration": [
+    {
+      "decile": 1,
+      "n": 600,
+      "predicted": 0.0474,
+      "observed": 0.0367,
+      "min_pd": 0.0342,
+      "max_pd": 0.0579
+    },
+    {
+      "decile": 2,
+      "n": 600,
+      "predicted": 0.0698,
+      "observed": 0.0667,
+      "min_pd": 0.0579,
+      "max_pd": 0.082
+    },
+    {
+      "decile": 3,
+      "n": 600,
+      "predicted": 0.0928,
+      "observed": 0.0933,
+      "min_pd": 0.082,
+      "max_pd": 0.1038
+    },
+    {
+      "decile": 4,
+      "n": 600,
+      "predicted": 0.1172,
+      "observed": 0.1117,
+      "min_pd": 0.1038,
+      "max_pd": 0.1303
+    },
+    {
+      "decile": 5,
+      "n": 600,
+      "predicted": 0.1439,
+      "observed": 0.16,
+      "min_pd": 0.1303,
+      "max_pd": 0.1575
+    },
+    {
+      "decile": 6,
+      "n": 600,
+      "predicted": 0.168,
+      "observed": 0.175,
+      "min_pd": 0.1575,
+      "max_pd": 0.1804
+    },
+    {
+      "decile": 7,
+      "n": 600,
+      "predicted": 0.199,
+      "observed": 0.1833,
+      "min_pd": 0.1805,
+      "max_pd": 0.2228
+    },
+    {
+      "decile": 8,
+      "n": 600,
+      "predicted": 0.2716,
+      "observed": 0.2667,
+      "min_pd": 0.2228,
+      "max_pd": 0.3482
+    },
+    {
+      "decile": 9,
+      "n": 600,
+      "predicted": 0.438,
+      "observed": 0.4167,
+      "min_pd": 0.349,
+      "max_pd": 0.5782
+    },
+    {
+      "decile": 10,
+      "n": 600,
+      "predicted": 0.7099,
+      "observed": 0.7017,
+      "min_pd": 0.5784,
+      "max_pd": 0.8315
+    }
+  ],
+  "feature_importance": [
+    {
+      "feature": "pay_0",
+      "label": "Repayment status (most recent)",
+      "importance": 22.9,
+      "mean_abs_logodds": 0.355
+    },
+    {
+      "feature": "max_delinq",
+      "label": "Worst delinquency (6m)",
+      "importance": 19.0,
+      "mean_abs_logodds": 0.295
+    },
+    {
+      "feature": "LIMIT_BAL",
+      "label": "Credit limit",
+      "importance": 10.8,
+      "mean_abs_logodds": 0.168
+    },
+    {
+      "feature": "bill_amt1",
+      "label": "Current statement balance",
+      "importance": 10.1,
+      "mean_abs_logodds": 0.157
+    },
+    {
+      "feature": "months_delinq",
+      "label": "Delinquent months (6m)",
+      "importance": 9.2,
+      "mean_abs_logodds": 0.143
+    },
+    {
+      "feature": "pay_amt1",
+      "label": "Last payment amount",
+      "importance": 7.9,
+      "mean_abs_logodds": 0.123
+    },
+    {
+      "feature": "util_1",
+      "label": "Current utilisation",
+      "importance": 6.8,
+      "mean_abs_logodds": 0.105
+    },
+    {
+      "feature": "util_avg",
+      "label": "Average utilisation (6m)",
+      "importance": 6.3,
+      "mean_abs_logodds": 0.098
+    },
+    {
+      "feature": "pay_to_bill_6m",
+      "label": "Payments-to-bills (6m)",
+      "importance": 4.9,
+      "mean_abs_logodds": 0.077
+    },
+    {
+      "feature": "payment_ratio_1",
+      "label": "Last payment-to-bill ratio",
+      "importance": 1.9,
+      "mean_abs_logodds": 0.03
+    }
+  ],
+  "fairness": {
+    "attribute": "sex",
+    "attribute_label": "Sex (source field, excluded from model)",
+    "excluded_from_model": true,
+    "flag_threshold_pd": 0.3484,
+    "groups": [
+      {
+        "group": "Female",
+        "accounts": 3598,
+        "flagged": 688,
+        "flag_rate": 0.1912,
+        "avg_pd": 0.2214,
+        "observed_default_rate": 0.2129,
+        "flagged_default_rate": 0.564,
+        "air": 0.8968
+      },
+      {
+        "group": "Male",
+        "accounts": 2402,
+        "flagged": 512,
+        "flag_rate": 0.2132,
+        "avg_pd": 0.2323,
+        "observed_default_rate": 0.2336,
+        "flagged_default_rate": 0.5527,
+        "air": 1.0
+      }
+    ],
+    "min_air": 0.8968,
+    "min_air_group": "Female",
+    "max_air": 1.0,
+    "four_fifths_pass": true,
+    "note": "High-risk flag = top 20% of holdout accounts by behavioural PD (threshold shown). Sex is never passed to the model; flag rate parity is an outcome screen, not a legal conclusion."
+  },
+  "training_data": {
+    "name": "Default of Credit Card Clients (UCI Machine Learning Repository, ID 350)",
+    "license": "CC BY 4.0",
+    "source_note": "30,000 credit card accounts in Taiwan, April\u2013September 2005; next-month default target.",
+    "rows": 30000,
+    "default_rate": 0.2212,
+    "split": {
+      "train": 20000,
+      "calibration": 4000,
+      "holdout": 6000
+    },
+    "split_method": "Stratified random split; derived features computed before splitting."
+  },
+  "intended_use": [
+    "Prioritising early intervention, hardship, recovery and retention treatments",
+    "Monthly behavioural monitoring and collections capacity planning"
+  ],
+  "out_of_scope": [
+    "Credit limit decreases or adverse action without human review",
+    "Any use of sex, age, education or marital status as a scoring input"
+  ],
+  "limitations": [
+    "Single-market, single-period public benchmark (Taiwan, 2005); not representative of a current UK/US book.",
+    "Next-month target is short-horizon; it should not be read as a lifetime PD.",
+    "Treatment recovery rates and expected values in the UI are illustrative assumptions, not estimated causal uplifts.",
+    "Fairness screen uses a binary sex field from the source; it does not cover all protected characteristics."
+  ],
+  "controls": [
+    "Protected attributes excluded from the feature vector.",
+    "Treatment recommendations are decision support for collections agents, not automated enforcement.",
+    "Recovery assumptions and treatment uplifts must be validated with a holdout experiment before production use."
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "app_name": "Beacon Credit Risk",
+  "generated_at": "2026-12-23T14:42:09.763433+00:00",
+  "underwriting_model": {
+    "name": "Beacon PD \u2014 Consumer Loan Underwriting",
+    "version": "2.4.1"
+  },
+  "behavioural_model": {
+    "name": "Beacon Behavioural Score",
+    "version": "1.8.2"
+  },
+  "policy_version": "POL-2026.1",
+  "score_min": 300,
+  "score_max": 850,
+  "portfolio_n": 6517,
+  "datasets": [
+    {
+      "name": "Credit Risk Dataset (Kaggle)",
+      "url": "https://www.kaggle.com/datasets/laotse/credit-risk-dataset",
+      "license": "CC0: Public Domain",
+      "use": "Underwriting model, strategy lab, fair-lending screen"
+    },
+    {
+      "name": "Default of Credit Card Clients (UCI, ID 350)",
+      "url": "https://archive.ics.uci.edu/dataset/350/default+of+credit+card+clients",
+      "license": "CC BY 4.0",
+      "use": "Behavioural / collections model and queue"
+    }
+  ]
+}

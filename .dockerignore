@@ -1,0 +1,29 @@
+# Version control / CI
+.git
+.github
+.gitignore
+.gitkeep
+
+# Python caches & virtualenvs
+**/__pycache__
+**/*.py[cod]
+.venv
+venv
+.pytest_cache
+.mypy_cache
+.ruff_cache
+
+# Node
+frontend/node_modules
+frontend/dist
+
+# Datasets are only needed for offline training, not runtime inference
+data/raw
+ml
+notebooks
+
+# Local env & docs
+.env
+.env.*
+*.log
+README.md
