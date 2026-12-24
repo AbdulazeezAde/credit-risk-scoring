@@ -1,7 +1,7 @@
 # syntax=docker/dockerfile:1.7
-# ---------------------------------------------------------------------------
+
 # Stage 1 — build the React/Vite dashboard
-# ---------------------------------------------------------------------------
+
 FROM node:22-alpine AS frontend-build
 WORKDIR /app/frontend
 
@@ -11,9 +11,8 @@ RUN npm ci --no-audit --no-fund
 COPY frontend/ ./
 RUN npm run build
 
-# ---------------------------------------------------------------------------
 # Stage 2 — FastAPI runtime serving the API and the built SPA
-# ---------------------------------------------------------------------------
+
 FROM python:3.12-slim AS runtime
 
 ENV PYTHONDONTWRITEBYTECODE=1 \
